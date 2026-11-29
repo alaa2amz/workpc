@@ -6,6 +6,7 @@ import csv
 from itertools import product, zip_longest
 from copy import deepcopy
 from pprint import pp
+from argparse import ArgumentParser
 
 import yaml
 
@@ -37,6 +38,21 @@ def main():
     # print(p2)
     # asme pipes and flanges
     load_data()
+    parser = ArgumentParser()
+    parser.add_argument("command")
+    parser.add_argument("file")
+    args = parser.parse_args()
+    data_dict = {}
+    if args.file:
+        with open(args.file) as f:
+            data_dict = yaml.safe_load(f)
+    match args.command:
+        case "skell":
+            Skell(data_dict).insert()
+            exit()
+        case "pv":
+            PressureVessel(**data_dict).insert()
+            exit()
 
     ###Skell
     print("making skell")
