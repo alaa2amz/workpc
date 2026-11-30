@@ -1,0 +1,1 @@
+fc imgmgk-tesse.sh
