@@ -7,6 +7,10 @@ from itertools import product, zip_longest
 from copy import deepcopy
 from pprint import pp
 from argparse import ArgumentParser
+import logging
+from pathlib import Path
+
+logging.basicConfig(filename="d.log")
 
 import yaml
 
@@ -51,7 +55,17 @@ def main():
             Skell(data_dict).insert()
             exit()
         case "pv":
-            PressureVessel(**data_dict).insert()
+            pv = PressureVessel(**data_dict)
+            name = Path(args.file).stem
+            pv.name = name
+            logging.critical(name)
+
+            path = pv.insert()
+            name = Path(path).parts[0]
+            blast(name)
+            oed("/", path)
+            translate(pv.location)
+            accept()
             exit()
 
     ###Skell

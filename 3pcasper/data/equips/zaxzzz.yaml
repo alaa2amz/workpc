@@ -1,0 +1,26 @@
+name: test
+location: [0,0,0] #or cen of 0-1, 
+rotation: [0,0,0]
+diameter: 1000
+length: 10000
+shell_thick: 12
+ends_thick: 12
+support:
+    type: cchannel
+    height: 1000
+    number: 4
+    start_at: 45
+    web_height: 100
+    web_thick: 10
+    flange_width: 50
+    flange_thick: 7
+    plate_offset: 100
+    plate_thick: 10
+    foundation_offset: 20
+    foundation_height: 200
+nozzles:
+    discharge: {grp: lower, dn: 100,x: 0 ,y: 0 }
+    drain1: {grp: lower, dn: 50,r: 500  ,theta: 0 }
+    d500: {grp: section, dn: 500,h: 500  ,theta: 125 }
+    discharge2: {grp: upper, dn: 100,x: 0 ,y: 0 }
+    drain3: {grp: upper, dn: 50,r: 500  ,theta: 0 }
