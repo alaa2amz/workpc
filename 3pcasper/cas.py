@@ -45,11 +45,15 @@ def main():
     parser = ArgumentParser()
     parser.add_argument("command")
     parser.add_argument("file")
+    parser.add_argument("sfile")
     args = parser.parse_args()
     data_dict = {}
     if args.file:
         with open(args.file) as f:
             data_dict = yaml.safe_load(f)
+    if args.sfile:
+        with open(args.file) as f:
+            sdata_dict = yaml.safe_load(f)
     match args.command:
         case "skell":
             Skell(data_dict).insert()
@@ -61,11 +65,10 @@ def main():
             logging.critical(name)
 
             path = pv.insert()
-            name = Path(path).parts[0]
-            blast(name)
-            oed("/", path)
-            translate(pv.location)
-            accept()
+            location = " ".join(map(str, pv.location))
+            plocation = []
+            for i,l in enumerate(pv.location):
+                if l
             exit()
 
     ###Skell

@@ -26,8 +26,8 @@ var/skell.tcl: data/skell_spec.yaml
 var/equips/%.g: var/equips/%.tcl
 	cat $< |mged -c $@;echo $?
 
-var/equips/%.tcl: data/equips/%.yaml
-	./cas.py pv $< > $@
+var/equips/%.tcl: data/equips/%.yaml data/skell_spec.yaml 
+	./cas.py pv $* > $@
 
 clean:
 	rm -fv var/*.g var/*.tcl var/equips/* *.g
