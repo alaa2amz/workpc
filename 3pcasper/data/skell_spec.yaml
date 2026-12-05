@@ -24,7 +24,7 @@ plans:
   count: 4
   absolutes:
     0: 0
-    1: 4000
+    1: 2000
   offsets:
     default: 2500
     2: 3500

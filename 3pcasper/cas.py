@@ -45,14 +45,14 @@ def main():
     parser = ArgumentParser()
     parser.add_argument("command")
     parser.add_argument("file")
-    parser.add_argument("sfile")
+    parser.add_argument("sfile", nargs="?")
     args = parser.parse_args()
     data_dict = {}
     if args.file:
         with open(args.file) as f:
             data_dict = yaml.safe_load(f)
     if args.sfile:
-        with open(args.file) as f:
+        with open(args.sfile) as f:
             sdata_dict = yaml.safe_load(f)
     match args.command:
         case "skell":
@@ -60,15 +60,37 @@ def main():
             exit()
         case "pv":
             pv = PressureVessel(**data_dict)
+            skell = Skell(sdata_dict)
+            seqs = skell.get_sequences()
             name = Path(args.file).stem
             pv.name = name
             logging.critical(name)
 
             path = pv.insert()
-            location = " ".join(map(str, pv.location))
             plocation = []
-            for i,l in enumerate(pv.location):
-                if l
+            for index, coorloc in enumerate(pv.location):
+                if isinstance(coorloc, (float, int)):
+                    plocation.append(coorloc)
+                    continue
+                node, offset = coorloc.split("@")
+                node = int(node.strip())
+                node_loc = seqs[index][node]
+                offset = offset.strip()
+                if offset.endswith("%"):
+                    percent = float(offset.strip("%"))
+                    ratio = percent / 100
+                    distance = seqs[index][node + 1] - seqs[index][node]
+                    plocation.append(node_loc + distance * ratio)
+                    continue
+                offset = float(offset.strip())
+                plocation.append(node_loc + offset)
+
+            path_obj = Path(path)
+            blast(path_obj.parts[0])
+            oed("/", path)
+            translate(plocation)
+            accept()
+
             exit()
 
     ###Skell

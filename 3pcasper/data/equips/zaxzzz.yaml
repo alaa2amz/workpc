@@ -1,7 +1,7 @@
 name: test
-location: [0,0,0] #or cen of 0-1, 
+location: [0@50%,0@50%,0] #or cen of 0-1, 
 rotation: [0,0,0]
-diameter: 1000
+diameter: 2000
 length: 10000
 shell_thick: 12
 ends_thick: 12

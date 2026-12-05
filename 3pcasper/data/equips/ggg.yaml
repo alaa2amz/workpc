@@ -1,5 +1,5 @@
 name: test
-location: [10000,5000,7000] #or cen of 0-1, 
+location: [1@50%,2@1000,0] #or cen of 0-1, 
 rotation: [0,0,0]
 diameter: 2000
 length: 3500
