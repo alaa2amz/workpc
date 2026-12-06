@@ -12,5 +12,6 @@ rset g rv 1000
 rset g rh 1000
 hide {*}[expand *.s] 
 hide {*}[expand *.c]
+hide {*}[expand *.a]
 
 

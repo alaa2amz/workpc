@@ -65,7 +65,6 @@ def main():
             name = Path(args.file).stem
             pv.name = name
             logging.critical(name)
-
             path = pv.insert()
             plocation = []
             for index, coorloc in enumerate(pv.location):
@@ -84,15 +83,13 @@ def main():
                     continue
                 offset = float(offset.strip())
                 plocation.append(node_loc + offset)
-
             path_obj = Path(path)
             blast(path_obj.parts[0])
             oed("/", path)
             translate(plocation)
             accept()
-
+            annot(name, plocation, name)
             exit()
-
     ###Skell
     print("making skell")
     global ys
@@ -100,21 +97,15 @@ def main():
     sample = ys
     s = Skell(sample)
     s.insert()
-
     # print(s.get_sequences())
-
     # print(blue)
     # print(color('blue'))
-
     # rcc = RCC('test',[0,0,0], [0,0,3000],1000)
     # trcc = Shell(rcc,20)
     # trcc.insert()
-
     # tsh=ToriSphEnd('d',3000,15)
     # tsh.insert()
-
-
-"""
+    """
     pvn = yaml.safe_load(pv_sample)
     # pp(pv)
     pv = PressureVessel(
@@ -125,45 +116,47 @@ def main():
     )
     inserted_pv = pv.insert()
     inserted_pv2 = pv2.insert()
-
     print(f"B {inserted_pv2}")
     print(f"oed / {inserted_pv2}")
     translate([7000, 0, 0])
     accept()
     """
-# draws = []
-# draws.append(inserted_pv,ins)
+    # draws = []
+    # draws.append(inserted_pv,ins)
+    # with open(draw_tcl_file, "w") as f:
+    #    for i in draws:
+    #        print("e", i, file=f)
+    # print("mater -d EXAMPLE_DENSITIES")
+    # pp(pipes)
+    # pp(flanges)
+    # p=Pipe('ddd', 300, 30)
+    # p.insert()
+    # f=Flange('z',500,300,50)
+    # f.insert()
+    # q = Pipe.dn("rrr", 100)
+    # qq = Pipe.dn("RRR", 300)
+    # q.insert()
+    # qq.insert()
+    # f = Flange.dn("ff", 500)
+    # f.insert()
+    # v=lkv(pipes2,'DN',str(100))
+    # vv=lkv(flanges,'MM',str(100))
+    # pp(v)
+    # pp(vv)
+    # nz = Nozzle("z", 200)
+    # nz.insert()
+    ###c = IBeam("c", 1000, 100, 20, 10, 50, shape="i")
+    ###c.insert()
+    ###get_rccs_data(nozzles)
 
-# with open(draw_tcl_file, "w") as f:
-#    for i in draws:
-#        print("e", i, file=f)
 
-# print("mater -d EXAMPLE_DENSITIES")
-# pp(pipes)
-# pp(flanges)
-
-# p=Pipe('ddd', 300, 30)
-# p.insert()
-# f=Flange('z',500,300,50)
-# f.insert()
-# q = Pipe.dn("rrr", 100)
-# qq = Pipe.dn("RRR", 300)
-# q.insert()
-# qq.insert()
-# f = Flange.dn("ff", 500)
-# f.insert()
-
-# v=lkv(pipes2,'DN',str(100))
-# vv=lkv(flanges,'MM',str(100))
-# pp(v)
-# pp(vv)
-
-# nz = Nozzle("z", 200)
-# nz.insert()
-
-###c = IBeam("c", 1000, 100, 20, 10, 50, shape="i")
-###c.insert()
-###get_rccs_data(nozzles)
+def annot(obj_name, vert, label, offset=None, hor=1, ver=1, size=5, angle=0):
+    """Python is Beauty that killed the Beast!"""
+    if offset == None:
+        offset = [0, 0]
+    offset = " ".join(map(str, offset))
+    vert = " ".join(map(str, vert))
+    print(f"in {obj_name}.a annot {vert} {label} {offset} {hor} {ver} {size} {angle}")
 
 
 def isotrig_base_angle(arm, base):

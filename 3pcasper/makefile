@@ -3,10 +3,15 @@
 EQYMLS := $(wildcard data/equips/*.yaml)
 EQTCLS := $(patsubst data/equips/%.yaml,var/equips/%.tcl,$(EQYMLS))
 EQGEOS := $(patsubst data/equips/%.yaml,var/equips/%.g,$(EQYMLS))
+LENS := "sh lib/lens.sh"
 #EQTCLS := $(patsubst %.yaml,%.tcl,$(EQYMLS))
 
 run: site
 	cat .mgedrc run.tcl > temprc ;MGED_RCFILE=temprc mged -c -aogl site.g 
+
+calc: site
+	for i in `mged -c site.g ls -r \*.r 2>&1`;do c=$$(($$c+1));echo reid $$i $$c;done|mged -c site.g
+	rtweight -d EXAMPLE_DENSITIES site.g `mged -c site.g ls -r \*.r 2>&1`
 
 site: site.g
 
@@ -22,7 +27,7 @@ var/equips.g: $(EQGEOS)
 
 var/skell.g: var/skell.tcl
 	rm -f $@
-	cat $< |mged -c $@;echo $?
+	cat $< |sh lib/lens.sh  |mged -c $@ 2>&1|tee $@.teelog
 
 var/skell.tcl: data/skell_spec.yaml
 	./cas.py skell $< > $@
@@ -30,7 +35,7 @@ var/skell.tcl: data/skell_spec.yaml
 
 var/equips/%.g: var/equips/%.tcl
 	rm -f $@
-	cat $< |mged -c $@;echo $?
+	cat $< |sh lib/lens.sh|mged -c $@ 2>&1|tee $@.teelog
 
 var/equips/%.tcl: data/equips/%.yaml data/skell_spec.yaml 
 	./cas.py pv $^ > $@
