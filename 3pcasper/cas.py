@@ -89,6 +89,7 @@ def main():
             translate(plocation)
             accept()
             annot(name, plocation, name)
+            get_rccs_data(nozzles, "var/equips/" + path_obj.parts[0] + ".flngs.yaml")
             exit()
     ###Skell
     print("making skell")
@@ -176,6 +177,15 @@ def get_rccs_data(rcc_list, file_name="rccs_data.yaml"):
         puts $con_file "{i}:";
         puts $con_file "  H: \\[ [join [db get {i} H] ", "] \\]";
         puts $con_file "  V: \\[ [join [db get {i} V] ", "] \\]"
+        """
+        ascript_p = f"""
+        puts $con_file "{i}:";
+        set h [db get {i} H]
+        set v [db get {i} V]
+        set jh [join $h ", "]
+        set jv [join $v ", "]
+        puts $con_file "  H: \\[ $jh \\]";
+        puts $con_file "  V: \\[ $jv \\]"
         """
         print(ascript_p)
     ascript_p = f"""

@@ -19,6 +19,7 @@ site.g: var/equips.g var/skell.g
 	rm -f site.g
 	cp var/skell.g site.g
 	mged -c site.g dbconcat var/equips.g
+	cat var/equips/*.flngs.yaml > var/flngs.yaml
 
 var/equips.g: $(EQGEOS)
 	@for f in $^; do \
@@ -41,5 +42,5 @@ var/equips/%.tcl: data/equips/%.yaml data/skell_spec.yaml
 	./cas.py pv $^ > $@
 
 clean:
-	rm -fv var/*.g var/*.tcl var/equips/* *.g
+	rm -fv var/*.g var/*.tcl var/equips/* *.g var/*.yaml
 
