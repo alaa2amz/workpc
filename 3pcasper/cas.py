@@ -89,7 +89,9 @@ def main():
             translate(plocation)
             accept()
             annot(name, plocation, name)
-            get_rccs_data(nozzles, "var/equips/" + path_obj.parts[0] + ".flngs.yaml")
+            print("set glob_compat_mode 0")
+            get_rccs_data(nozzles, "var/equips/" + name + ".flngs.yaml")
+            # get_rccs_data(nozzles, "var/equips/" + path_obj.parts[0] + ".flngs.yaml")
             exit()
     ###Skell
     print("making skell")
@@ -179,13 +181,13 @@ def get_rccs_data(rcc_list, file_name="rccs_data.yaml"):
         puts $con_file "  V: \\[ [join [db get {i} V] ", "] \\]"
         """
         ascript_p = f"""
-        puts $con_file "{i}:";
-        set h [db get {i} H]
-        set v [db get {i} V]
+        puts $con_file "{i}:"
+        set h [get {i} H]
+        set v [get {i} V]
         set jh [join $h ", "]
         set jv [join $v ", "]
-        puts $con_file "  H: \\[ $jh \\]";
-        puts $con_file "  V: \\[ $jv \\]"
+        puts $con_file "  H: \\\[ $jh \\\]"
+        puts $con_file "  V:  \\\[ $jv \\\]"
         """
         print(ascript_p)
     ascript_p = f"""
@@ -740,6 +742,8 @@ class PressureVessel:
         foundations_name = self.name + "-foundations.c"
         foundations_region_name = foundations_name[:-2] + ".r"
         placing_name = self.name + "-placing.c"
+        display_name = self.name + "-display.g"
+        region_name = long_name[:-2] + ".r"
 
         lower_end = ToriSphEnd(
             self.name + lower_end_name,
@@ -923,6 +927,9 @@ class PressureVessel:
 
             # collecting connection end data
             desk_path = (
+                f"{group_name}/"
+                f"{display_name}/"
+                f"{region_name}/"
                 f"{long_name}/"
                 f"{trim_name}/"
                 f"{nzl_trimmrd}/"
@@ -934,7 +941,7 @@ class PressureVessel:
 
         # final eq combination uncut_body - punch_holes u trim_name(trimmed nozzles group)
         print(f"c {long_name} {uncut_name} - {punch_name} u {trim_name}")
-        region_name = long_name[:-2] + ".r"
+        ### region_name = long_name[:-2] + ".r"
 
         ## Supports:
         # print(self.support)
@@ -1052,7 +1059,7 @@ class PressureVessel:
 
         # print(
         # blast(support_inserted)
-        display_name = self.name + "-display.g"
+        ###display_name = self.name + "-display.g"
         print(
             f"g {display_name}  {region_name} {supports_region_name} {foundations_region_name}"
         )
