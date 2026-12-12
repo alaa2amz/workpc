@@ -7,8 +7,8 @@ from itertools import product, zip_longest
 from copy import deepcopy
 from pprint import pp
 from argparse import ArgumentParser
-import logging
 from pathlib import Path
+import logging
 
 logging.basicConfig(filename="d.log")
 
@@ -45,9 +45,12 @@ def main():
     parser = ArgumentParser()
     parser.add_argument("command")
     parser.add_argument("file")
+    # sfile => skell file
     parser.add_argument("sfile", nargs="?")
     args = parser.parse_args()
     data_dict = {}
+    # skell data dict
+    sdata_dict = {}
     if args.file:
         with open(args.file) as f:
             data_dict = yaml.safe_load(f)
@@ -61,12 +64,18 @@ def main():
         case "pv":
             pv = PressureVessel(**data_dict)
             skell = Skell(sdata_dict)
+            # skell colls rows plans sequances
             seqs = skell.get_sequences()
             name = Path(args.file).stem
             pv.name = name
+            # clean-V
             logging.critical(name)
+            # should be renamed to inserted path-V
             path = pv.insert()
+            # parsed location-V
             plocation = []
+            # looping over location's coordinates as index
+            # and [coorloc]cstion-V
             for index, coorloc in enumerate(pv.location):
                 if isinstance(coorloc, (float, int)):
                     plocation.append(coorloc)
@@ -83,6 +92,7 @@ def main():
                     continue
                 offset = float(offset.strip())
                 plocation.append(node_loc + offset)
+            # processing inserted path-V
             path_obj = Path(path)
             blast(path_obj.parts[0])
             oed("/", path)
@@ -91,70 +101,14 @@ def main():
             annot(name, plocation, name)
             print("set glob_compat_mode 0")
             get_rccs_data(nozzles, "var/equips/" + name + ".flngs.yaml")
-            # get_rccs_data(nozzles, "var/equips/" + path_obj.parts[0] + ".flngs.yaml")
             exit()
-    ###Skell
-    print("making skell")
-    global ys
-    ys = yaml.safe_load(yaml_sample)
-    sample = ys
-    s = Skell(sample)
-    s.insert()
-    # print(s.get_sequences())
-    # print(blue)
-    # print(color('blue'))
-    # rcc = RCC('test',[0,0,0], [0,0,3000],1000)
-    # trcc = Shell(rcc,20)
-    # trcc.insert()
-    # tsh=ToriSphEnd('d',3000,15)
-    # tsh.insert()
-    """
-    pvn = yaml.safe_load(pv_sample)
-    # pp(pv)
-    pv = PressureVessel(
-        "n", 2000, 3000, 15, nozzles=pvn["nozzles"], support=pvn["supports"]
-    )
-    pv2 = PressureVessel(
-        "n2", 2000, 3000, 15, nozzles=pvn["nozzles"], support=pvn["supports"]
-    )
-    inserted_pv = pv.insert()
-    inserted_pv2 = pv2.insert()
-    print(f"B {inserted_pv2}")
-    print(f"oed / {inserted_pv2}")
-    translate([7000, 0, 0])
-    accept()
-    """
-    # draws = []
-    # draws.append(inserted_pv,ins)
-    # with open(draw_tcl_file, "w") as f:
-    #    for i in draws:
-    #        print("e", i, file=f)
-    # print("mater -d EXAMPLE_DENSITIES")
-    # pp(pipes)
-    # pp(flanges)
-    # p=Pipe('ddd', 300, 30)
-    # p.insert()
-    # f=Flange('z',500,300,50)
-    # f.insert()
-    # q = Pipe.dn("rrr", 100)
-    # qq = Pipe.dn("RRR", 300)
-    # q.insert()
-    # qq.insert()
-    # f = Flange.dn("ff", 500)
-    # f.insert()
-    # v=lkv(pipes2,'DN',str(100))
-    # vv=lkv(flanges,'MM',str(100))
-    # pp(v)
-    # pp(vv)
-    # nz = Nozzle("z", 200)
-    # nz.insert()
-    ###c = IBeam("c", 1000, 100, 20, 10, 50, shape="i")
-    ###c.insert()
-    ###get_rccs_data(nozzles)
 
 
 def annot(obj_name, vert, label, offset=None, hor=1, ver=1, size=5, angle=0):
-    """Python is Beauty that killed the Beast!"""
+    """
+    Python is Beauty that killed the Beast!
+    who where what
+    """
     if offset == None:
         offset = [0, 0]
     offset = " ".join(map(str, offset))
@@ -163,12 +117,21 @@ def annot(obj_name, vert, label, offset=None, hor=1, ver=1, size=5, angle=0):
 
 
 def isotrig_base_angle(arm, base):
+    """
+    get base angle degrees of isotriangle
+    given arm and base lengthes
+    """
     base_angel_rad = math.acos(base / 2 / arm)
     base_angel_deg = math.degrees(base_angel_rad)
     return base_angel_deg
 
 
 def get_rccs_data(rcc_list, file_name="rccs_data.yaml"):
+    """
+    write [right circular cylender]s' rcc_list
+    data(name,vertix,height)
+    to file_name.yaml file
+    """
     ascript_p = f"""
     set glob_compat_mode 0
     set con_file [open {file_name} w]
@@ -368,6 +331,9 @@ nozzles:
 
 
 def angular_distribute(diameter, number, start_angle=0):
+    """
+    get n points coordinates on circle with diameter starting at angle
+    """
     distributed_points = []
     step_angle = 360 / number
     for step in range(number):

@@ -11,7 +11,9 @@ run: site
 
 calc: site
 	for i in `mged -c site.g ls -r \*.r 2>&1`;do c=$$(($$c+1));echo reid $$i $$c;done|mged -c site.g
-	rtweight -d EXAMPLE_DENSITIES site.g `mged -c site.g ls -r \*.r 2>&1`
+	@list=$$(echo 'search -a / -mindepth 1 -regex ".*\.g.*display.*\.r$$" -not -regex secs'|mged -c site.g 2>&1)
+	rtweight -d EXAMPLE_DENSITIES site.g $$list
+	# rtweight -d EXAMPLE_DENSITIES site.g `mged -c site.g ls -r \*.r 2>&1`
 
 site: site.g
 
