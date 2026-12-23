@@ -63,3 +63,8 @@ color_stderr() {
 
 
 fort
+alias dus='du -hd1 .|tee du.txt&&echo ======&&sort -h du.txt |tee dusorted.txt'
+alias summer="ls|grep -o '\.[^.]*$'|sort|uniq -c|sort -n"
+alias wh='while :;do sleep 3; b -l ;done'
+alias th='xfce4-terminal'
+alias fh='pcmanfm .&'

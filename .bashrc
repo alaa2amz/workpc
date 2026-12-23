@@ -113,7 +113,7 @@ if ! shopt -oq posix; then
 fi
 
 if [ -f ~/al ]; then
-. al
+. $HOME/al
 fi
 
 export NVM_DIR="$HOME/.nvm"
