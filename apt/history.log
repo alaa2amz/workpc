@@ -22,3 +22,52 @@ Commandline: apt install ranger
 Requested-By: alaad13 (1000)
 Install: ranger:amd64 (1.9.4-2), w3m-img:amd64 (0.5.3+git20230121-2.1, automatic)
 End-Date: 2026-12-23  13:17:33
+
+Start-Date: 2026-12-26  08:19:37
+Commandline: apt install gnuit
+Requested-By: alaad13 (1000)
+Install: gnuit:amd64 (4.9.5-5)
+End-Date: 2026-12-26  08:19:49
+
+Start-Date: 2026-12-26  12:54:16
+Commandline: apt install vifm
+Requested-By: alaad13 (1000)
+Install: vifm:amd64 (0.14-3)
+End-Date: 2026-12-26  12:54:35
+
+Start-Date: 2026-12-27  12:29:25
+Commandline: apt --fix-broken install
+Requested-By: alaad13 (1000)
+Install: libgdal36:amd64 (3.10.3+dfsg-1, automatic), libcharls2:amd64 (2.4.2-2+b2, automatic), libhwloc-plugins:amd64 (2.12.0-4, automatic), libgeotiff5:amd64 (1.7.4-1, automatic), libfyba0t64:amd64 (4.1.1-11+b1, automatic), libnetcdf22:amd64 (1:4.9.3-1, automatic), liburiparser1:amd64 (0.9.8+dfsg-2, automatic), libhdf5-310:amd64 (1.14.5+repack-3, automatic), libxerces-c3.2t64:amd64 (3.2.4+debian-1.3+b2, automatic), gdal-plugins:amd64 (3.10.3+dfsg-1, automatic), libmatio13:amd64 (1.5.28-2, automatic), libopencv-videoio410:amd64 (4.10.0+dfsg-5, automatic), libaec0:amd64 (1.1.3-1+b1, automatic), libarmadillo14:amd64 (1:14.2.3+dfsg-1+b1, automatic), libspdlog1.15:amd64 (1:1.15.2+ds-2, automatic), libgeos3.13.1:amd64 (3.13.1-1, automatic), libvips42t64:amd64 (8.16.1-1+deb13u2, automatic), libopencv-imgproc410:amd64 (4.10.0+dfsg-5, automatic), libfreexl1:amd64 (2.0.0-1+b3, automatic), libkmldom1t64:amd64 (1.3.0-12+b2, automatic), libopencv-core410:amd64 (4.10.0+dfsg-5, automatic), libopenslide0:amd64 (3.4.1+dfsg-7+deb13u1, automatic), libcgif0:amd64 (0.5.0-1, automatic), libtbbbind-2-5:amd64 (2022.1.0-1+deb13u1, automatic), libproj25:amd64 (9.6.0-1, automatic), libcfitsio10t64:amd64 (4.6.2-2, automatic), libarpack2t64:amd64 (3.9.1-6, automatic), libsocket++1:amd64 (1.12.13+git20131030.5d039ba-1+b2, automatic), libkmlbase1t64:amd64 (1.3.0-12+b2, automatic), librttopo1:amd64 (1.1.0-4, automatic), libopencv-imgcodecs410:amd64 (4.10.0+dfsg-5, automatic), libspng0:amd64 (0.7.4-2, automatic), libodbcinst2:amd64 (2.3.12-2+deb13u1, automatic), libqhull-r8.0:amd64 (2020.2-6+b2, automatic), libblosc1:amd64 (1.21.5+ds-1+b2, automatic), libkmlengine1t64:amd64 (1.3.0-12+b2, automatic), libspatialite8t64:amd64 (5.1.0-3+b2, automatic), libgdcm3.0t64:amd64 (3.0.24-5+b3, automatic), libtbbmalloc2:amd64 (2022.1.0-1+deb13u1, automatic), unixodbc-common:amd64 (2.3.12-2+deb13u1, automatic), proj-bin:amd64 (9.6.0-1, automatic), libhwloc15:amd64 (2.12.0-4, automatic), gdal-data:amd64 (3.10.3+dfsg-1, automatic), libhdf4-0-alt:amd64 (4.3.0-1+b1, automatic), libsz2:amd64 (1.1.3-1+b1, automatic), libogdi4.1:amd64 (4.1.1+ds-5, automatic), libhdf5-hl-310:amd64 (1.14.5+repack-3, automatic), libgeos-c1t64:amd64 (3.13.1-1, automatic), libze1:amd64 (1.20.6-1, automatic), proj-data:amd64 (9.6.0-1, automatic), libtbb12:amd64 (2022.1.0-1+deb13u1, automatic)
+Upgrade: libodbc2:amd64 (2.3.12-2, 2.3.12-2+deb13u1), libodbc2:i386 (2.3.12-2, 2.3.12-2+deb13u1), libodbccr2:amd64 (2.3.12-2, 2.3.12-2+deb13u1), libodbccr2:i386 (2.3.12-2, 2.3.12-2+deb13u1)
+End-Date: 2026-12-27  12:30:58
+
+Start-Date: 2026-12-27  13:46:28
+Commandline: apt remove feh
+Requested-By: alaad13 (1000)
+Remove: feh:amd64 (3.10.3-1)
+End-Date: 2026-12-27  13:46:47
+
+Start-Date: 2026-12-27  13:47:07
+Commandline: apt install feh
+Requested-By: alaad13 (1000)
+Install: feh:amd64 (3.10.3-1)
+End-Date: 2026-12-27  13:47:15
+
+Start-Date: 2026-12-27  13:50:41
+Commandline: apt purge --autoremove ueberzugpp
+Requested-By: alaad13 (1000)
+Purge: libgdal36:amd64 (3.10.3+dfsg-1), libcharls2:amd64 (2.4.2-2+b2), libhwloc-plugins:amd64 (2.12.0-4), libgeotiff5:amd64 (1.7.4-1), libfyba0t64:amd64 (4.1.1-11+b1), libnetcdf22:amd64 (1:4.9.3-1), liburiparser1:amd64 (0.9.8+dfsg-2), libhdf5-310:amd64 (1.14.5+repack-3), libxerces-c3.2t64:amd64 (3.2.4+debian-1.3+b2), gdal-plugins:amd64 (3.10.3+dfsg-1), libmatio13:amd64 (1.5.28-2), libopencv-videoio410:amd64 (4.10.0+dfsg-5), libaec0:amd64 (1.1.3-1+b1), libarmadillo14:amd64 (1:14.2.3+dfsg-1+b1), libspdlog1.15:amd64 (1:1.15.2+ds-2), libgeos3.13.1:amd64 (3.13.1-1), libvips42t64:amd64 (8.16.1-1+deb13u2), libopencv-imgproc410:amd64 (4.10.0+dfsg-5), libfreexl1:amd64 (2.0.0-1+b3), libkmldom1t64:amd64 (1.3.0-12+b2), libopencv-core410:amd64 (4.10.0+dfsg-5), libopenslide0:amd64 (3.4.1+dfsg-7+deb13u1), libcgif0:amd64 (0.5.0-1), libtbbbind-2-5:amd64 (2022.1.0-1+deb13u1), libproj25:amd64 (9.6.0-1), libcfitsio10t64:amd64 (4.6.2-2), libarpack2t64:amd64 (3.9.1-6), libsocket++1:amd64 (1.12.13+git20131030.5d039ba-1+b2), libkmlbase1t64:amd64 (1.3.0-12+b2), librttopo1:amd64 (1.1.0-4), libopencv-imgcodecs410:amd64 (4.10.0+dfsg-5), libspng0:amd64 (0.7.4-2), libodbcinst2:amd64 (2.3.12-2+deb13u1), libqhull-r8.0:amd64 (2020.2-6+b2), libblosc1:amd64 (1.21.5+ds-1+b2), libkmlengine1t64:amd64 (1.3.0-12+b2), libspatialite8t64:amd64 (5.1.0-3+b2), libgdcm3.0t64:amd64 (3.0.24-5+b3), libtbbmalloc2:amd64 (2022.1.0-1+deb13u1), unixodbc-common:amd64 (2.3.12-2+deb13u1), proj-bin:amd64 (9.6.0-1), ueberzugpp:amd64 (2.9.11), libhwloc15:amd64 (2.12.0-4), gdal-data:amd64 (3.10.3+dfsg-1), libhdf4-0-alt:amd64 (4.3.0-1+b1), libsz2:amd64 (1.1.3-1+b1), libogdi4.1:amd64 (4.1.1+ds-5), libhdf5-hl-310:amd64 (1.14.5+repack-3), libgeos-c1t64:amd64 (3.13.1-1), libze1:amd64 (1.20.6-1), proj-data:amd64 (9.6.0-1), libtbb12:amd64 (2022.1.0-1+deb13u1)
+End-Date: 2026-12-27  13:51:15
+
+Start-Date: 2026-12-27  13:52:20
+Commandline: apt purge --autoremove feh
+Requested-By: alaad13 (1000)
+Purge: feh:amd64 (3.10.3-1), yudit-common:amd64 (3.1.0-1)
+End-Date: 2026-12-27  13:52:29
+
+Start-Date: 2026-12-27  13:53:51
+Commandline: apt install feh
+Requested-By: alaad13 (1000)
+Install: feh:amd64 (3.10.3-1), yudit-common:amd64 (3.1.0-1, automatic)
+End-Date: 2026-12-27  13:54:01

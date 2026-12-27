@@ -68,3 +68,4 @@ alias summer="ls|grep -o '\.[^.]*$'|sort|uniq -c|sort -n"
 alias wh='while :;do sleep 3; b -l ;done'
 alias th='xfce4-terminal'
 alias fh='pcmanfm .&'
+#feh() { feh -\|. $* ; }
